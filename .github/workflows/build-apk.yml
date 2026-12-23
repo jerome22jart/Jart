@@ -30,7 +30,9 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Run unit tests
-        run: ./gradlew :app:testDebugUnitTest --no-daemon
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:testDebugUnitTest --no-daemon
 
       - name: Generate temporary signing key (never saved)
         id: tempkey
@@ -74,9 +76,11 @@ jobs:
           path: dist/SteadyGuard.apk
           retention-days: 30
 
-      - name: Publish GitHub Release on version tag
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Publish GitHub Release for website Download button
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'latest' }}
+          name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'SteadyGuard Latest Build' }}
+          make_latest: 'true'
           files: dist/SteadyGuard.apk
           generate_release_notes: true

@@ -93,6 +93,17 @@ code {
   font-size: 1.15rem;
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.download-card .section-intro {
+  margin-bottom: 18px;
+}
+
 .privacy-pill {
   font-size: 0.82rem;
   font-weight: 600;

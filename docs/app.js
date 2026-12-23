@@ -3,13 +3,19 @@
 
   const DNS_HOST = "family.cloudflare-dns.com";
 
-  // Auto-point Download button to this repository's GitHub Releases when hosted on GitHub Pages.
-  const downloadBtn = document.getElementById("download-btn");
-  if (downloadBtn && window.location.hostname.endsWith(".github.io")) {
+  // Auto-point all Download buttons directly to this repository's latest APK release on GitHub Pages.
+  if (window.location.hostname.endsWith(".github.io")) {
     const owner = window.location.hostname.replace(".github.io", "");
     const repoSegment = window.location.pathname.split("/").filter(Boolean)[0];
     if (owner && repoSegment) {
-      downloadBtn.href = `https://github.com/${owner}/${repoSegment}/releases/latest`;
+      const releasesUrl = `https://github.com/${owner}/${repoSegment}/releases/latest`;
+      const apkUrl = `${releasesUrl}/download/SteadyGuard.apk`;
+      document.querySelectorAll("[data-download-apk]").forEach((el) => {
+        el.href = apkUrl;
+      });
+      document.querySelectorAll("[data-releases-page]").forEach((el) => {
+        el.href = releasesUrl;
+      });
     }
   }
 
