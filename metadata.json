@@ -1,0 +1,6 @@
+{
+  "name": "SteadyGuard",
+  "description": "Offline self-commitment phone lock that configures family.cloudflare-dns.com Private DNS and locks changes using built-in Android Wireless Debugging pairing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

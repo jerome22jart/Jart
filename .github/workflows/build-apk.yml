@@ -1,0 +1,82 @@
+name: Build Signed APK (Temporary Key)
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Run unit tests
+        run: ./gradlew :app:testDebugUnitTest --no-daemon
+
+      - name: Generate temporary signing key (never saved)
+        id: tempkey
+        run: |
+          KEYSTORE_PATH="$RUNNER_TEMP/ephemeral-upload-key.jks"
+          RAND_PASS="$(openssl rand -base64 32 | tr -d '\n')"
+          echo "KEYSTORE_PATH=$KEYSTORE_PATH" >> "$GITHUB_ENV"
+          echo "::add-mask::$RAND_PASS"
+          echo "STORE_PASSWORD=$RAND_PASS" >> "$GITHUB_ENV"
+          echo "KEY_PASSWORD=$RAND_PASS" >> "$GITHUB_ENV"
+          keytool -genkeypair -v \
+            -keystore "$KEYSTORE_PATH" \
+            -alias upload \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 3650 \
+            -storepass "$RAND_PASS" \
+            -keypass "$RAND_PASS" \
+            -dname "CN=SteadyGuard-Ephemeral, O=Local, C=US"
+
+      - name: Build release APK
+        run: ./gradlew :app:assembleRelease --no-daemon
+
+      - name: Permanently delete temporary signing key
+        if: always()
+        run: |
+          if [ -n "${KEYSTORE_PATH:-}" ] && [ -f "$KEYSTORE_PATH" ]; then
+            shred -u "$KEYSTORE_PATH" 2>/dev/null || rm -f "$KEYSTORE_PATH"
+          fi
+          echo "Temporary signing key destroyed."
+
+      - name: Copy APK with friendly name
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/release/app-release.apk dist/SteadyGuard.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SteadyGuard-APK
+          path: dist/SteadyGuard.apk
+          retention-days: 30
+
+      - name: Publish GitHub Release on version tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/SteadyGuard.apk
+          generate_release_notes: true
