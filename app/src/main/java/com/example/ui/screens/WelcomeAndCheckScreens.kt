@@ -42,7 +42,7 @@ import com.example.ui.components.SecondaryActionButton
 import com.example.ui.components.StatusBadgeRow
 
 @Composable
-fun WelcomeScreen(
+fun LegacyWelcomeScreen(
     dnsCopied: Boolean,
     onCopyDns: () -> Unit,
     onStartSetup: () -> Unit,

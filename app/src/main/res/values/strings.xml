@@ -13,6 +13,22 @@
     <string name="notif_dns_changed_body">Your Private DNS is no longer set to family.cloudflare-dns.com. Tap here to open Settings and set it back.</string>
     <string name="notif_dns_off_body">Private DNS was turned off or set to automatic. Set it back to family.cloudflare-dns.com for stronger filtering.</string>
 
+    <string name="channel_pairing_name">Wireless Pairing</string>
+    <string name="channel_pairing_desc">Lets you enter your 6-digit Wireless Debugging pairing code directly from the notification.</string>
+    <string name="channel_lock_name">Lock Status</string>
+    <string name="channel_lock_desc">Notifies you when your SteadyGuard protection period starts or ends.</string>
+    <string name="notif_pairing_title">Ready to pair SteadyGuard</string>
+    <string name="notif_pairing_waiting">Open Wireless debugging and tap \"Pair device with pairing code\".</string>
+    <string name="notif_pairing_found">Pairing popup found! Pull down and enter the 6-digit code here.</string>
+    <string name="notif_pairing_reply_label">6-digit pairing code</string>
+    <string name="notif_pairing_action">Enter code</string>
+    <string name="notif_pairing_success">Setup ready! Tap to choose your lock length.</string>
+    <string name="notif_pairing_error_prefix">Pairing failed: %1$s</string>
+    <string name="notif_lock_started_title">Protection lock active</string>
+    <string name="notif_lock_started_body">Family DNS is locked on for %1$s. Remember to add your accounts back in Settings.</string>
+    <string name="notif_lock_expired_title">Your lock has ended</string>
+    <string name="notif_lock_expired_body">All restrictions and Device Owner permissions have been removed.</string>
+
     <string name="blocked_title">Page blocked</string>
     <string name="blocked_body">SteadyGuard closed this page to keep your phone clear. Nothing about the site you visited was saved or sent anywhere.</string>
 </resources>
