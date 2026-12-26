@@ -34,20 +34,17 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.ui.SettingsLauncher
 import com.example.ui.SetupStep
 import com.example.ui.SteadyGuardViewModel
 import com.example.ui.components.SetupTopBar
-import com.example.ui.screens.AccountsStepScreen
-import com.example.ui.screens.ActiveLockScreen
-import com.example.ui.screens.CheckPhoneScreen
-import com.example.ui.screens.ChooseLengthScreen
-import com.example.ui.screens.ConfirmLockScreen
-import com.example.ui.screens.DeveloperOptionsScreen
-import com.example.ui.screens.ExpiredLockScreen
-import com.example.ui.screens.PairCodeScreen
+import com.example.ui.screens.AccessibilityStepScreen
+import com.example.ui.screens.ActiveProtectionScreen
+import com.example.ui.screens.ConfirmActivateScreen
+import com.example.ui.screens.PrivateDnsStepScreen
+import com.example.ui.screens.RestrictedSettingsStepScreen
+import com.example.ui.screens.TestModeScreen
 import com.example.ui.screens.WelcomeScreen
-import com.example.ui.screens.WifiStepScreen
-import com.example.ui.screens.WirelessDebuggingScreen
 import com.example.ui.theme.SteadyGuardTheme
 
 class MainActivity : ComponentActivity() {
@@ -73,18 +70,18 @@ private fun SteadyGuardApp(viewModel: SteadyGuardViewModel) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val lifecycleOwner = LocalLifecycleOwner.current
 
-    // Auto-detect completed settings steps whenever the user returns to the app.
+    // Re-check Accessibility and Private DNS every time the user returns to SteadyGuard.
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
-                viewModel.refreshStatus(autoAdvance = true)
+                viewModel.refreshStatus()
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
-    BackHandler(enabled = !state.isLocked && !state.isExpiredScreen && state.step != SetupStep.WELCOME) {
+    BackHandler(enabled = !state.isPermanentlyActivated && state.step != SetupStep.WELCOME) {
         viewModel.goBack()
     }
 
@@ -93,7 +90,7 @@ private fun SteadyGuardApp(viewModel: SteadyGuardViewModel) {
         containerColor = MaterialTheme.colorScheme.background,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
-            if (!state.isLocked && !state.isExpiredScreen) {
+            if (!state.isPermanentlyActivated) {
                 SetupTopBar(
                     step = state.step,
                     onBack = if (state.step != SetupStep.WELCOME) {
@@ -111,7 +108,7 @@ private fun SteadyGuardApp(viewModel: SteadyGuardViewModel) {
                 .fillMaxSize()
                 .padding(innerPadding)
                 .then(
-                    if (state.isLocked || state.isExpiredScreen) {
+                    if (state.isPermanentlyActivated) {
                         Modifier.statusBarsPadding()
                     } else {
                         Modifier
@@ -126,81 +123,58 @@ private fun SteadyGuardApp(viewModel: SteadyGuardViewModel) {
                     .padding(horizontal = 20.dp, vertical = 16.dp)
                     .navigationBarsPadding(),
             ) {
-                val screenKey = when {
-                    state.isLocked -> "locked"
-                    state.isExpiredScreen -> "expired"
-                    else -> state.step.name
-                }
+                val screenKey = if (state.isPermanentlyActivated) "active" else state.step.name
                 AnimatedContent(
                     targetState = screenKey,
                     transitionSpec = { fadeIn() togetherWith fadeOut() },
                     label = "screen_transition",
                 ) { key ->
                     when (key) {
-                        "locked" -> ActiveLockScreen(
-                            snapshot = state.lockSnapshot,
-                            remainingMs = state.remainingMs,
-                            suspiciousClockWarning = state.suspiciousClockWarning,
-                            onDismissAccountsReminder = viewModel::dismissAccountsReminder,
-                        )
-                        "expired" -> ExpiredLockScreen(
-                            onStartAgain = viewModel::startSetup,
+                        "active" -> ActiveProtectionScreen(
+                            accessibilityEnabled = state.accessibilityEnabled,
+                            dnsStatus = state.dnsStatus,
+                            dnsCopied = state.dnsCopiedBanner,
+                            onCopyDns = viewModel::copyBasicDns,
                         )
                         SetupStep.WELCOME.name -> WelcomeScreen(
                             dnsCopied = state.dnsCopiedBanner,
                             onCopyDns = viewModel::copyBasicDns,
                             onStartSetup = viewModel::startSetup,
                         )
-                        SetupStep.CHECK_PHONE.name -> CheckPhoneScreen(
-                            checks = state.checks,
+                        SetupStep.RESTRICTED_SETTINGS.name -> RestrictedSettingsStepScreen(
+                            openedOnce = state.restrictedSettingsOpenedOnce,
+                            accessibilityAlreadyEnabled = state.accessibilityEnabled,
+                            onOpened = viewModel::markRestrictedSettingsOpened,
+                            onContinue = { viewModel.goToStep(SetupStep.ACCESSIBILITY) },
+                        )
+                        SetupStep.ACCESSIBILITY.name -> AccessibilityStepScreen(
+                            accessibilityEnabled = state.accessibilityEnabled,
+                            onContinue = { viewModel.goToStep(SetupStep.PRIVATE_DNS) },
+                        )
+                        SetupStep.PRIVATE_DNS.name -> PrivateDnsStepScreen(
+                            dnsStatus = state.dnsStatus,
                             dnsCopied = state.dnsCopiedBanner,
                             onCopyDns = viewModel::copyBasicDns,
-                            onContinue = viewModel::proceedFromPhoneCheck,
+                            onContinue = { viewModel.goToStep(SetupStep.TEST_MODE) },
                         )
-                        SetupStep.WIFI.name -> WifiStepScreen(
-                            checks = state.checks,
-                            onContinue = { viewModel.goToStep(SetupStep.ACCOUNTS) },
+                        SetupStep.TEST_MODE.name -> TestModeScreen(
+                            testModeEnabled = state.testModeEnabled,
+                            accessibilityEnabled = state.accessibilityEnabled,
+                            dnsStatus = state.dnsStatus,
+                            onToggleTestMode = viewModel::setTestModeEnabled,
+                            onOpenAccessibility = {
+                                SettingsLauncher.openAccessibilitySettings(viewModel.getApplication())
+                            },
+                            onContinueToConfirm = { viewModel.goToStep(SetupStep.CONFIRM_ACTIVATE) },
                         )
-                        SetupStep.ACCOUNTS.name -> AccountsStepScreen(
-                            checks = state.checks,
-                            pairingState = state.pairingState,
-                            acknowledged = state.accountsWarningAcknowledged,
-                            onAcknowledgeChanged = viewModel::setAccountsAcknowledged,
-                            onContinue = viewModel::proceedFromAccountsWarning,
-                        )
-                        SetupStep.DEVELOPER_OPTIONS.name -> DeveloperOptionsScreen(
-                            checks = state.checks,
-                            onContinue = { viewModel.goToStep(SetupStep.WIRELESS_DEBUGGING) },
-                        )
-                        SetupStep.WIRELESS_DEBUGGING.name -> WirelessDebuggingScreen(
-                            checks = state.checks,
-                            onContinue = { viewModel.goToStep(SetupStep.PAIR_CODE) },
-                        )
-                        SetupStep.PAIR_CODE.name -> PairCodeScreen(
-                            pairingState = state.pairingState,
-                            manualCode = state.manualCodeInput,
-                            manualPort = state.manualPairingPort,
-                            onStartPairingService = viewModel::startPairingService,
-                            onManualCodeChange = viewModel::updateManualCode,
-                            onManualPortChange = viewModel::updateManualPort,
-                            onSubmitManual = viewModel::submitManualPairingCode,
-                            onRetryOwnerOnly = viewModel::retryDeviceOwnerOnly,
-                            onResetError = viewModel::resetPairingError,
-                        )
-                        SetupStep.CHOOSE_LENGTH.name -> ChooseLengthScreen(
-                            dnsResult = state.dnsPreviewResult,
-                            selectedDuration = state.selectedDuration,
-                            onRetryDns = viewModel::testPrivateDnsPreview,
-                            onSelectDuration = viewModel::selectDuration,
-                            onContinue = { viewModel.goToStep(SetupStep.CONFIRM) },
-                        )
-                        SetupStep.CONFIRM.name -> ConfirmLockScreen(
-                            duration = state.selectedDuration,
-                            acknowledged = state.confirmAcknowledged,
-                            activating = state.activating,
-                            activationError = state.activationError,
-                            onAcknowledgeChanged = viewModel::setConfirmAcknowledged,
-                            onActivate = viewModel::activateLockNow,
+                        SetupStep.CONFIRM_ACTIVATE.name -> ConfirmActivateScreen(
+                            accessibilityEnabled = state.accessibilityEnabled,
+                            dnsStatus = state.dnsStatus,
+                            confirmNoOff = state.confirmAcknowledged,
+                            confirmCanBypass = state.confirmBypassUnderstood,
+                            onConfirmNoOffChange = viewModel::setConfirmAcknowledged,
+                            onConfirmCanBypassChange = viewModel::setConfirmBypassUnderstood,
+                            onActivate = viewModel::activatePermanently,
                         )
                     }
                 }

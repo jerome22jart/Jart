@@ -1,6 +1,6 @@
 {
   "name": "SteadyGuard",
-  "description": "Offline self-commitment phone lock that configures family.cloudflare-dns.com Private DNS and locks changes using built-in Android Wireless Debugging pairing.",
+  "description": "Offline Samsung Android 16 adult-site blocker using Accessibility Service and Private DNS family.cloudflare-dns.com. No Developer Mode, ADB, or Device Owner. All data stays on the phone.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

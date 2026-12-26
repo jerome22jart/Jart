@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SteadyGuard — Block Adult Sites on Your Own Phone</title>
-  <meta name="description" content="Plain-language guide and free offline Android app to lock family.cloudflare-dns.com on your own phone. No accounts, tracking, or server.">
+  <title>SteadyGuard — Block Adult Sites on Your Samsung Phone</title>
+  <meta name="description" content="Simple offline Android app for Samsung Android 16. No Developer Mode, ADB, or Device Owner. Uses Accessibility and Private DNS family.cloudflare-dns.com. Data stays on your phone.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -21,7 +21,7 @@
         <span>SteadyGuard</span>
       </a>
       <div class="header-actions">
-        <span class="privacy-pill">No accounts · No tracking · No server</span>
+        <span class="privacy-pill">Data stays on your phone</span>
         <a class="btn btn-primary btn-sm" data-download-apk href="https://github.com/YOUR-USERNAME/YOUR-REPO/releases/latest/download/SteadyGuard.apk">
           Download app
         </a>
@@ -34,11 +34,11 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <h1>A calm, firm lock to block porn on your own phone.</h1>
+          <h1>Block adult sites on your Samsung phone — no Developer Mode needed.</h1>
           <p class="lead">
-            SteadyGuard turns on Android's built-in family filter
-            (<code>family.cloudflare-dns.com</code>) and locks the settings so you can't easily undo
-            it in a weak moment — for <strong>10 minutes (test)</strong>, <strong>30 days</strong>, or <strong>90 days</strong>.
+            Built for <strong>Samsung phones running Android 16</strong>. Uses Android's Accessibility
+            Service and <code>family.cloudflare-dns.com</code> Private DNS — no Developer Mode, no ADB,
+            no Device Owner, no computer, and no removing your accounts.
           </p>
           <div class="cta-row">
             <a id="download-btn" class="btn btn-primary" data-download-apk href="https://github.com/YOUR-USERNAME/YOUR-REPO/releases/latest/download/SteadyGuard.apk">
@@ -51,7 +51,7 @@
           </div>
           <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
           <p class="tiny-note">
-            Android 11 or newer for the full lock. Older phone? Use the <strong>Basic method</strong> button above.
+            No internet permission · No accounts · No tracking · No timer or end date after activation.
           </p>
         </div>
         <div class="hero-art">
@@ -60,38 +60,38 @@
       </div>
     </section>
 
-    <!-- Plain words explanation & risks -->
+    <!-- Honest explanation -->
     <section class="section">
       <div class="container">
-        <h2>What the lock does — and its honest risks</h2>
+        <h2>What SteadyGuard does — and its honest limits</h2>
         <p class="section-intro">
-          Please read this carefully before turning it on. This tool is built for adults locking their own phone with zero tricks or hidden backdoors.
+          Please read this carefully before turning it on. Everything runs locally on your own phone.
         </p>
 
         <div class="cards-two">
           <article class="card card-good">
-            <h3>What it blocks</h3>
+            <h3>How it protects your phone</h3>
             <ul>
-              <li>Turns on Private DNS using <code>family.cloudflare-dns.com</code> to block adult websites across apps and browsers.</li>
-              <li>Turns off Chrome's own "Secure DNS" so Chrome can't skip the filter.</li>
-              <li>Blocks changing Private DNS, adding VPNs, Safe Mode, USB/Wireless debugging, manual date changes, and uninstalling SteadyGuard.</li>
-              <li>Works completely offline and survives restarts. When your timer hits zero, it unlocks itself and removes Device Owner status automatically.</li>
+              <li>Uses an <strong>Accessibility Service</strong> to close adult sites and explicit searches in Chrome, Samsung Internet, Firefox, Edge, Brave, Opera, DuckDuckGo, Vivaldi, and more.</li>
+              <li>Guides you to set Private DNS to <code>family.cloudflare-dns.com</code> — and <strong>warns you right away</strong> if Private DNS ever changes.</li>
+              <li>Offers a switchable <strong>Test Mode</strong> before activation so you can test blocking safely.</li>
+              <li>After final confirmation, <strong>blocking stays ON with no timer, no end date, and no off button</strong>, and automatically leaves Settings screens that try to disable or uninstall SteadyGuard.</li>
             </ul>
           </article>
 
           <article class="card card-warn">
-            <h3>Honest risks &amp; limits</h3>
+            <h3>Honest note: this can be bypassed</h3>
             <ul>
-              <li><strong>No off button or password.</strong> You cannot shorten or cancel a 30-day or 90-day lock early. Always run the <strong>10-minute test</strong> first.</li>
-              <li><strong>Temporary sign-out required.</strong> Android requires removing Google accounts and any extra users or Work Profiles once during setup. <em>Removing a Work Profile or extra user permanently deletes data inside that profile.</em> Back up first.</li>
-              <li><strong>Not 100% invincible.</strong> A DNS filter blocks most adult websites, not private apps like Telegram/Reddit/X or images sent in messages.</li>
-              <li><strong>Emergency exit:</strong> Factory reset is never blocked — it erases the phone to restore full control if you truly need it.</li>
+              <li><strong>Not unbreakable.</strong> Because this avoids Developer Mode, ADB, and Device Owner, a determined adult can still bypass it (for example via Safe Mode, uninstalling quickly, installing another app/browser, using a VPN, or factory resetting the phone).</li>
+              <li><strong>Purpose:</strong> It adds strong everyday friction to help break automatic habits — not a permanent prison.</li>
+              <li><strong>No off button after activation.</strong> Test Mode lets you turn blocking off freely before you confirm permanent activation.</li>
+              <li><strong>Data stays on your phone.</strong> SteadyGuard has no internet permission, saves no browsing history, and sends nothing anywhere.</li>
             </ul>
           </article>
         </div>
 
         <div class="safe-strip">
-          <strong>Never blocked:</strong> Phone calls · Emergency calls · Android system updates · Adding your accounts back · Factory reset
+          <strong>Never blocked:</strong> Phone calls · Emergency calls · Software updates · Private DNS settings · Factory reset
         </div>
       </div>
     </section>
@@ -101,96 +101,59 @@
       <div class="container narrow">
         <h2>Basic method (quick, free, no app needed)</h2>
         <p class="section-intro">
-          If you have an older phone or just want simple filtering without locking settings, paste this address into Android's Private DNS setting:
+          Want simple filtering right away? Paste this address into Samsung's Private DNS setting:
         </p>
         <div class="dns-box">
           <code id="dns-text">family.cloudflare-dns.com</code>
           <button id="copy-dns-inline" class="btn btn-primary btn-sm" type="button">Copy address</button>
         </div>
         <ol class="simple-steps">
-          <li>Open <strong>Settings</strong> on your phone.</li>
-          <li>Search for <strong>Private DNS</strong> (usually inside <em>Network &amp; internet</em> or <em>Connections → More connection settings</em>).</li>
+          <li>Open <strong>Settings</strong> on your Samsung phone.</li>
+          <li>Tap <strong>Connections</strong> → <strong>More connection settings</strong> → <strong>Private DNS</strong>.</li>
           <li>Choose <strong>Private DNS provider hostname</strong>.</li>
           <li>Paste <code>family.cloudflare-dns.com</code> and tap <strong>Save</strong>.</li>
         </ol>
       </div>
     </section>
 
-    <!-- Picture Guide -->
+    <!-- Setup Guide -->
     <section id="setup-guide" class="section">
       <div class="container">
-        <h2>Picture guide — full lock in 8 easy steps</h2>
+        <h2>Easy 5-step guide (Samsung Android 16)</h2>
         <p class="section-intro">
-          No computer, no cable, and no second app needed. SteadyGuard opens each Android Settings screen for you and moves forward automatically.
+          Each step inside SteadyGuard has its own button that opens the exact screen you need.
         </p>
 
         <div class="guide-grid">
           <div class="guide-step">
             <div class="step-badge">1</div>
-            <h4>Check phone &amp; Wi-Fi</h4>
-            <p>Confirm your phone is Android 11 or newer and connect to any Wi-Fi network (only needed during setup).</p>
+            <h4>Allow restricted settings</h4>
+            <p>Tap <strong>Open App Info</strong> inside SteadyGuard → tap the <strong>3 dots (⋮)</strong> in the top-right corner → tap <strong>Allow restricted settings</strong> → confirm your PIN or fingerprint.</p>
           </div>
           <div class="guide-step">
             <div class="step-badge">2</div>
-            <h4>Back up &amp; remove accounts</h4>
-            <p>Sync photos and contacts first. Temporarily remove Google/email accounts and any extra users or Work Profiles. You'll add your personal accounts right back after locking.</p>
+            <h4>Turn on Accessibility</h4>
+            <p>Tap <strong>Open Accessibility settings</strong> → tap <strong>Installed apps</strong> → tap <strong>SteadyGuard Blocker</strong> → switch it <strong>ON</strong> and tap Allow.</p>
           </div>
           <div class="guide-step">
             <div class="step-badge">3</div>
-            <h4>Turn on Developer options</h4>
-            <p>Open <em>About phone</em> and tap <strong>Build number</strong> 7 times (see your phone brand below if it's named differently).</p>
+            <h4>Set Private DNS</h4>
+            <p>Copy <code>family.cloudflare-dns.com</code>, tap <strong>Open Private DNS settings</strong>, choose <strong>Private DNS provider hostname</strong>, paste, and Save. SteadyGuard warns you if it changes later.</p>
           </div>
           <div class="guide-step">
             <div class="step-badge">4</div>
-            <h4>Turn on Wireless debugging</h4>
-            <p>Inside <em>Developer options</em>, switch <strong>Wireless debugging</strong> ON and allow your current Wi-Fi network.</p>
+            <h4>Try Test Mode first</h4>
+            <p>Switch <strong>Test Mode ON</strong> (you can still turn it off anytime). Test the safe address <code>test-adult-block.invalid</code> in Chrome or Samsung Internet, or tap <strong>Preview block screen</strong>.</p>
           </div>
           <div class="guide-step guide-step-featured">
-            <img src="assets/wireless-pair.jpg" alt="Smartphone showing a floating notification card and 6-digit pairing dots">
+            <img src="assets/locked-peace.jpg" alt="Calm horizon stones representing permanent steady protection">
             <div>
               <div class="step-badge">5</div>
-              <h4>Type the 6-digit code in the notification</h4>
-              <p>Tap <strong>Pair device with pairing code</strong>. Leave that popup open on screen, pull down your notifications, and type the 6 digits into SteadyGuard's notification. SteadyGuard activates itself automatically.</p>
-            </div>
-          </div>
-          <div class="guide-step">
-            <div class="step-badge">6</div>
-            <h4>Test DNS &amp; pick length</h4>
-            <p>SteadyGuard checks that <code>family.cloudflare-dns.com</code> works on your network. Choose <strong>10 minutes (test)</strong> first, or <strong>30 / 90 days</strong>.</p>
-          </div>
-          <div class="guide-step">
-            <div class="step-badge">7</div>
-            <h4>Confirm &amp; add accounts back</h4>
-            <p>Read the final checklist and activate. Immediately sign back into your Google/email accounts — they will not affect the lock.</p>
-          </div>
-          <div class="guide-step guide-step-featured">
-            <img src="assets/locked-peace.jpg" alt="Calm river stones and rising sun representing steady completion">
-            <div>
-              <div class="step-badge">8</div>
-              <h4>Automatic unlock at zero</h4>
-              <p>When the timer finishes — even offline or after restarts — SteadyGuard removes all restrictions and Device Owner status on its own.</p>
+              <h4>Confirm &amp; activate permanently</h4>
+              <p>Read the warning clearly (no timer, no end date, no off button, honest note that this can be bypassed), tick both boxes, and tap <strong>Activate permanently</strong>. From then on, SteadyGuard blocks adult sites and leaves Settings screens that would disable or uninstall it.</p>
             </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- Phone Brand Help -->
-    <section id="brand-help" class="section section-alt">
-      <div class="container">
-        <h2>Help for common phone brands</h2>
-        <p class="section-intro">Menus have slightly different names depending on your phone. Pick your brand:</p>
-
-        <div class="brand-tabs" role="tablist" aria-label="Phone brands">
-          <button class="tab-btn active" role="tab" aria-selected="true" data-brand="samsung">Samsung</button>
-          <button class="tab-btn" role="tab" aria-selected="false" data-brand="pixel">Google Pixel</button>
-          <button class="tab-btn" role="tab" aria-selected="false" data-brand="xiaomi">Xiaomi / Redmi / POCO</button>
-          <button class="tab-btn" role="tab" aria-selected="false" data-brand="oneplus">OnePlus / OPPO / Realme</button>
-          <button class="tab-btn" role="tab" aria-selected="false" data-brand="motorola">Motorola</button>
-          <button class="tab-btn" role="tab" aria-selected="false" data-brand="huawei">Huawei / Honor</button>
-        </div>
-
-        <div id="brand-panel" class="card brand-panel" role="tabpanel"></div>
       </div>
     </section>
 
@@ -200,7 +163,7 @@
         <div class="card download-card">
           <h2>Download &amp; install SteadyGuard</h2>
           <p class="section-intro">
-            Free for Android 11 and newer. Built automatically with a temporary signing key that is never saved.
+            Built automatically with a temporary signing key that is never saved. No Developer Mode or computer required.
           </p>
           <div class="cta-row">
             <a class="btn btn-primary" data-download-apk href="https://github.com/YOUR-USERNAME/YOUR-REPO/releases/latest/download/SteadyGuard.apk">
@@ -211,25 +174,43 @@
             </a>
           </div>
           <ol class="simple-steps">
-            <li>Tap <strong>Download app (.apk)</strong> on your Android phone.</li>
-            <li>Open the downloaded <code>SteadyGuard.apk</code> file from your notifications or Files app.</li>
-            <li>Allow installing from your browser/Files app once, then tap <strong>Install</strong>.</li>
+            <li>Tap <strong>Download app (.apk)</strong> on your Samsung phone.</li>
+            <li>Open <code>SteadyGuard.apk</code> from your notifications or <strong>My Files</strong>.</li>
+            <li>Allow installing from your browser/My Files once, then tap <strong>Install</strong>.</li>
           </ol>
         </div>
       </div>
     </section>
 
-    <!-- Privacy & Refusal Statement -->
-    <section class="section">
+    <!-- Phone Brand Help -->
+    <section id="brand-help" class="section">
+      <div class="container">
+        <h2>Help for Samsung &amp; other Android phones</h2>
+        <p class="section-intro">Pick your phone brand for exact menu names:</p>
+
+        <div class="brand-tabs" role="tablist" aria-label="Phone brands">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-brand="samsung">Samsung (Android 16)</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-brand="pixel">Google Pixel</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-brand="xiaomi">Xiaomi / Redmi / POCO</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-brand="oneplus">OnePlus / OPPO / Realme</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-brand="motorola">Motorola</button>
+        </div>
+
+        <div id="brand-panel" class="card brand-panel" role="tabpanel"></div>
+      </div>
+    </section>
+
+    <!-- Privacy footer card -->
+    <section class="section section-alt">
       <div class="container narrow">
         <div class="freedom-banner">
           <img src="assets/freedom-leaf.jpg" alt="Open padlock turning into a green leaf">
           <div>
-            <h2>Built to stay private and firm</h2>
+            <h2>Private, honest, and fully on your phone</h2>
             <p>
               This website uses <strong>zero cookies, zero analytics, zero accounts, and zero servers</strong>.
-              The app runs strictly on your own phone. After testing your 10-minute run, delete any copies of the
-              source code and signing keys you kept so you aren't tempted to weaken or bypass an active lock.
+              SteadyGuard has no internet permission, saves no browsing history, and never blocks calls,
+              emergency calls, software updates, or factory reset.
             </p>
           </div>
         </div>
@@ -240,7 +221,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>SteadyGuard · Static open-source guide hosted free on GitHub Pages</span>
-      <span>No backend · No tracking · Works offline once installed</span>
+      <span>No Developer Mode · No ADB · No Device Owner · Data stays on your phone</span>
     </div>
   </footer>
 

@@ -55,52 +55,39 @@
 
   const brandGuides = {
     samsung: {
-      name: "Samsung Galaxy (One UI)",
-      dns: "Settings → Connections → More connection settings → Private DNS",
-      dev: "Settings → About phone → Software information → tap Build number 7 times",
-      wireless: "Settings → Developer options → Wireless debugging (toggle ON)",
-      accounts: "Settings → Accounts and backup → Manage accounts (remove Google, Samsung, and any email accounts temporarily)",
-      profiles: "Check Secure Folder & Work Profile: back up anything inside Secure Folder before removing it if Android says another user exists.",
+      name: "Samsung Galaxy (One UI / Android 16)",
+      restricted: "Settings → Apps → SteadyGuard → tap ⋮ (top-right) → Allow restricted settings",
+      accessibility: "Settings → Accessibility → Installed apps → SteadyGuard Blocker → ON",
+      dns: "Settings → Connections → More connection settings → Private DNS → family.cloudflare-dns.com",
+      updates: "Software updates & Factory data reset stay completely open and are never blocked.",
     },
     pixel: {
-      name: "Google Pixel (Stock Android)",
-      dns: "Settings → Network & internet → Private DNS",
-      dev: "Settings → About phone → tap Build number 7 times",
-      wireless: "Settings → System → Developer options → Wireless debugging",
-      accounts: "Settings → Passwords & accounts → remove accounts temporarily",
-      profiles: "Settings → System → Users → delete Guest/extra users if present",
+      name: "Google Pixel (Android 16)",
+      restricted: "Settings → Apps → SteadyGuard → tap ⋮ (top-right) → Allow restricted settings",
+      accessibility: "Settings → Accessibility → Downloaded apps → SteadyGuard Blocker → ON",
+      dns: "Settings → Network & internet → Private DNS → family.cloudflare-dns.com",
+      updates: "System updates & Factory reset stay completely open.",
     },
     xiaomi: {
-      name: "Xiaomi / Redmi / POCO (MIUI / HyperOS)",
-      dns: "Settings → Connection & sharing → Private DNS",
-      dev: "Settings → About phone → tap MIUI version (or OS version) 7 times",
-      wireless: "Settings → Additional settings → Developer options → Wireless debugging",
-      accounts: "Settings → Accounts & sync → remove Google & Mi accounts temporarily",
-      profiles: "Also check Second Space and Dual Apps — delete them if Android says extra users exist (back up data first!).",
+      name: "Xiaomi / Redmi / POCO (HyperOS)",
+      restricted: "Settings → Apps → Manage apps → SteadyGuard → ⋮ → Allow restricted settings",
+      accessibility: "Settings → Additional settings → Accessibility → Downloaded apps → SteadyGuard Blocker → ON",
+      dns: "Settings → Connection & sharing → Private DNS → family.cloudflare-dns.com",
+      updates: "Updates & Factory reset stay completely open.",
     },
     oneplus: {
       name: "OnePlus / OPPO / Realme (OxygenOS / ColorOS)",
-      dns: "Settings → Connection & sharing → Private DNS",
-      dev: "Settings → About device → Version → tap Build number 7 times",
-      wireless: "Settings → System settings → Developer options → Wireless debugging",
-      accounts: "Settings → Users & accounts → remove accounts temporarily",
-      profiles: "Check System Cloner / App Cloner if Device Owner complains about extra users.",
+      restricted: "Settings → Apps → App management → SteadyGuard → ⋮ → Allow restricted settings",
+      accessibility: "Settings → Accessibility & convenience → Accessibility → Downloaded apps → SteadyGuard Blocker → ON",
+      dns: "Settings → Connection & sharing → Private DNS → family.cloudflare-dns.com",
+      updates: "Updates & Factory reset stay completely open.",
     },
     motorola: {
       name: "Motorola",
-      dns: "Settings → Network & internet → Private DNS",
-      dev: "Settings → About phone → tap Build number 7 times",
-      wireless: "Settings → System → Developer options → Wireless debugging",
-      accounts: "Settings → Passwords & accounts → remove accounts temporarily",
-      profiles: "Settings → System → Multiple users → remove extra profiles if present.",
-    },
-    huawei: {
-      name: "Huawei / Honor",
-      dns: "Settings → More connections → Private DNS",
-      dev: "Settings → About phone → tap Build number 7 times",
-      wireless: "Settings → System & updates → Developer options → Wireless debugging (Android 11+ builds only)",
-      accounts: "Settings → Users & accounts → remove accounts temporarily",
-      profiles: "Check PrivateSpace — remove only after backing up files stored inside it.",
+      restricted: "Settings → Apps → SteadyGuard → tap ⋮ (top-right) → Allow restricted settings",
+      accessibility: "Settings → Accessibility → Downloaded apps → SteadyGuard Blocker → ON",
+      dns: "Settings → Network & internet → Private DNS → family.cloudflare-dns.com",
+      updates: "Updates & Factory reset stay completely open.",
     },
   };
 
@@ -115,11 +102,10 @@
     title.textContent = info.name;
     const dl = document.createElement("dl");
     [
+      ["Restricted settings", info.restricted],
+      ["Accessibility", info.accessibility],
       ["Private DNS", info.dns],
-      ["Developer options", info.dev],
-      ["Wireless debugging", info.wireless],
-      ["Accounts", info.accounts],
-      ["Extra profiles / clones", info.profiles],
+      ["Safety note", info.updates],
     ].forEach(([term, desc]) => {
       const dt = document.createElement("dt");
       dt.textContent = term;
